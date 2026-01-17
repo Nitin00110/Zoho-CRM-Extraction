@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho CRM Data Extractor",
+  "version": "1.0",
+  "description": "Extract data from Zoho CRM modules",
+
+  "action": {
+    "default_popup": "popup/index.html"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "https://*.zoho.com/*",
+    "https://*.zoho.in/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zoho.com/*",
+        "https://*.zoho.in/*"
+      ],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
